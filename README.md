@@ -69,7 +69,7 @@ If you run into a crash, freeze, or bug in any mode (especially untested modes a
 
 You need your own Xbox 360 **FIFA 16 (USA: En, Fr, Es)** copy (`454109EE`, Media ID `34ABB71D`), **Title Update 2** (`tu0000000a_00000000`), optional **Squads & Assets DLC**, and **~8.5 GB** free on your microSD card.
 
-1. Open the **[FIFA 16 NX Web Installer](https://spawnn-7.github.io/fifa16-nx-installer/)** *(runs locally in your browser — your files never leave your PC)*.
+1. Open the **[FIFA 16 NX Web Installer](https://spawnn-7.github.io/FIFA-16-nx-installer/)** *(runs locally in your browser — your files never leave your PC)*.
 2. Select your FIFA 16 `.iso` (or extracted folder), your **Title Update 2** file, and *(optional)* Squads/Assets DLC, then click **Create the zip**.
 3. Extract the zip directly to the **root** of your Switch microSD card (`sdmc:/switch/fifa16-nx/`).
 4. Open **[Sphaira](https://github.com/ITotalJustice/sphaira)** → select `/switch/fifa16-nx/fifa16-nx.nro` → press **`X`** → **Install Forwarder** → set **Address Space: `39-bit`** and **CPU Cores: `4 (Advanced)`** → **Create Forwarder**.
