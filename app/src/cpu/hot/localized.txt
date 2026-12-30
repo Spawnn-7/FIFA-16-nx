@@ -1,0 +1,4 @@
+# FIFA 16 NX v0.2: localized copies for hand-written natives (from tools/natives_find.py + console run 2 profile)
+826929B0 C runtime memcpy (hand-written native, #1 on Main XThread, #8 on XT#AEE)
+82693700 C runtime memset (hand-written native, #7 on Main XThread)
+837A01C8 Direct3D state flush (hand-written native)

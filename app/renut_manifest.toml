@@ -1,0 +1,23 @@
+[project]
+sdk_version = "0.10.0"
+name = "renut"
+
+[entrypoint]
+file_path = "assets_tu2/default.xex"
+out_directory_path = "generated"
+includes = [
+ "renut_config.toml"
+]
+
+# FIFA 16 (454109EE) extra DLL modules loaded at run time
+[[modules]]
+guest_path = "CardsDLLzf.xex.dll"
+includes = ["config/dll_cards.toml"]
+
+[[modules]]
+guest_path = "dlc/dlc_powdll/dlc/powdll/powdllzf.xex.dll"
+includes = ["config/dll_powdll.toml"]
+
+[[modules]]
+guest_path = "dlc/dlc_FootballCompEng/dlc/FootballCompEng/FootballCompEngzf.xex.dll"
+includes = ["config/dll_footballcompeng.toml"]

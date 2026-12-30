@@ -1,0 +1,154 @@
+#include "compiler_iface.h"
+#if !defined(_MSC_VER) || defined(__MINGW32__)
+#include <getopt.h>
+#endif
+
+static int usage(const char* prog)
+{
+	fprintf(stderr,
+		"Usage: %s [options] file\n"
+		"Options:\n"
+		"  -o, --out=<file>   Specifies the output deko3d shader module file (.dksh)\n"
+		"  -r, --raw=<file>   Specifies the file to which output raw Maxwell bytecode\n"
+		"  -t, --tgsi=<file>  Specifies the file to which output intermediary TGSI code\n"
+		"  -s, --stage=<name> Specifies the pipeline stage of the shader\n"
+		"                     (vert, tess_ctrl, tess_eval, geom, frag, comp)\n"
+		"  -v, --version      Displays version information\n"
+		, prog);
+	return EXIT_FAILURE;
+}
+
+extern "C" void nv50_ir_set_banjo_flags(unsigned flags);
+extern "C" void nv50_ir_set_banjo_flags2(unsigned flags);  // port 794
+
+int main(int argc, char* argv[])
+{
+	const char *inFile = nullptr, *outFile = nullptr, *rawFile = nullptr, *tgsiFile = nullptr, *stageName = nullptr;
+
+	// banjo-nx (2026-10-18): banjo-nx's codegen passes (uam_api.h setBanjoFlags), 31 by default
+	if (const char* flags = getenv("UAM_BANJO_FLAGS"))
+		nv50_ir_set_banjo_flags((unsigned)strtoul(flags, nullptr, 0));
+	// Port 794: the second word (1: dFdy as Mesa had it, uam patch 17 undone), 0 unless set
+	if (const char* flags2 = getenv("UAM_BANJO_FLAGS2"))
+		nv50_ir_set_banjo_flags2((unsigned)strtoul(flags2, nullptr, 0));
+
+#if defined(_MSC_VER) && !defined(__MINGW32__)
+	for (int i = 1; i < argc; ++i)
+	{
+		const char* a = argv[i];
+		auto match_opt = [&](char sh, const char* lg, const char*& dst) -> bool {
+			if (a[0] == '-' && a[1] == sh && a[2] == '\0' && i + 1 < argc) { dst = argv[++i]; return true; }
+			if (a[0] == '-' && a[1] == sh && a[2] != '\0') { dst = a + 2; return true; }
+			size_t n = strlen(lg);
+			if (a[0] == '-' && a[1] == '-' && strncmp(a + 2, lg, n) == 0) {
+				if (a[2 + n] == '=') { dst = a + 3 + n; return true; }
+				if (a[2 + n] == '\0' && i + 1 < argc) { dst = argv[++i]; return true; }
+			}
+			return false;
+		};
+		if (match_opt('o', "out", outFile)) continue;
+		if (match_opt('r', "raw", rawFile)) continue;
+		if (match_opt('t', "tgsi", tgsiFile)) continue;
+		if (match_opt('s', "stage", stageName)) continue;
+		if (strcmp(a, "-?") == 0 || strcmp(a, "--help") == 0) { usage(argv[0]); return EXIT_SUCCESS; }
+		if (strcmp(a, "-v") == 0 || strcmp(a, "--version") == 0) { printf("%s - Built on %s %s\n", PACKAGE_STRING, __DATE__, __TIME__); return EXIT_SUCCESS; }
+		if (a[0] == '-') return usage(argv[0]);
+		if (inFile) return usage(argv[0]);
+		inFile = a;
+	}
+	if (!inFile)
+		return usage(argv[0]);
+#else
+	static struct option long_options[] =
+	{
+		{ "out",     required_argument, NULL, 'o' },
+		{ "raw",     required_argument, NULL, 'r' },
+		{ "tgsi",    required_argument, NULL, 't' },
+		{ "stage",   required_argument, NULL, 's' },
+		{ "help",    no_argument,       NULL, '?' },
+		{ "version", no_argument,       NULL, 'v' },
+		{ NULL, 0, NULL, 0 }
+	};
+
+	int opt, optidx = 0;
+	while ((opt = getopt_long(argc, argv, "o:r:t:s:?v", long_options, &optidx)) != -1)
+	{
+		switch (opt)
+		{
+			case 'o': outFile = optarg; break;
+			case 'r': rawFile = optarg; break;
+			case 't': tgsiFile = optarg; break;
+			case 's': stageName = optarg; break;
+			case '?': usage(argv[0]); return EXIT_SUCCESS;
+			case 'v': printf("%s - Built on %s %s\n", PACKAGE_STRING, __DATE__, __TIME__); return EXIT_SUCCESS;
+			default:  return usage(argv[0]);
+		}
+	}
+
+	if ((argc-optind) != 1)
+		return usage(argv[0]);
+	inFile = argv[optind];
+#endif
+
+	if (!stageName)
+	{
+		fprintf(stderr, "Missing pipeline stage argument (--stage)\n");
+		return EXIT_FAILURE;
+	}
+
+	if (!outFile && !rawFile && !tgsiFile)
+	{
+		fprintf(stderr, "No output file specified\n");
+		return EXIT_FAILURE;
+	}
+
+	pipeline_stage stage;
+	if (0) ((void)0);
+#define TEST_STAGE(_str,_val) else if (strcmp(stageName,(_str))==0) stage = (_val)
+	TEST_STAGE("vert", pipeline_stage_vertex);
+	TEST_STAGE("tess_ctrl", pipeline_stage_tess_ctrl);
+	TEST_STAGE("tess_eval", pipeline_stage_tess_eval);
+	TEST_STAGE("geom", pipeline_stage_geometry);
+	TEST_STAGE("frag", pipeline_stage_fragment);
+	TEST_STAGE("comp", pipeline_stage_compute);
+#undef TEST_STAGE
+	else
+	{
+		fprintf(stderr, "Unrecognized pipeline stage: `%s'\n", stageName);
+		return EXIT_FAILURE;
+	}
+
+	FILE* fin = fopen(inFile, "rb");
+	if (!fin)
+	{
+		fprintf(stderr, "Could not open input file: %s\n", inFile);
+		return EXIT_FAILURE;
+	}
+
+	fseek(fin, 0, SEEK_END);
+	long fsize = ftell(fin);
+	rewind(fin);
+
+	char* glsl_source = new char[fsize+1];
+	fread(glsl_source, 1, fsize, fin);
+	fclose(fin);
+	glsl_source[fsize] = 0;
+
+	// banjo-nx (2026-10-18): CompileBest, the same choice as the console's (uam_api)
+	std::unique_ptr<DekoCompiler> compiler = DekoCompiler::CompileBest(stage, glsl_source);
+	delete[] glsl_source;
+
+	if (!compiler)
+		return EXIT_FAILURE;
+
+	if (outFile)
+		compiler->OutputDksh(outFile);
+
+	if (rawFile)
+		compiler->OutputRawCode(rawFile);
+
+	if (tgsiFile)
+		compiler->OutputTgsi(tgsiFile);
+
+	return EXIT_SUCCESS;
+}

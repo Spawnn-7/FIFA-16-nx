@@ -1,0 +1,5 @@
+# FIFA 16 NX v0.2: matched base-library hand-written natives (from tools/natives_find.py out/natives_found.csv)
+# Verified against generated code on PC (tools/run_pc_verify.ps1: 0 differences).
+826929B0 id=827E6F50 exact=r3   # C runtime memcpy (natives_found.csv: sure=yes, 332 words; #1 on Main XThread, #8 on XT#AEE)
+82693700 id=827E7A40   # C runtime memset (natives_found.csv: sure=yes, 40 words; #7 on Main XThread)
+837A01C8 id=821FBC70 exact=r1,r3   # Direct3D state flush: dirty register words into packets (natives_found.csv: sure=yes, 48 words)

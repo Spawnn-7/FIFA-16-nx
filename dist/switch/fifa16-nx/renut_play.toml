@@ -1,0 +1,53 @@
+# FIFA 16 NX v0.2.0 — Play Config (all diagnostics & logs off)
+# Copy over renut.toml (and katamari.toml) next to fifa16-nx.nro for pure gameplay.
+
+banjo_renderer = "renut"
+gpu_allow_invalid_fetch_constants = true
+
+renut_direct = false
+banjo_late_input = false
+f3_resolve_lock_readback = true
+nier_resolve_level_readback = false
+banjo_renut_point_minmax_radius = false
+sasrt_gpu_target_wait_tracked = false
+
+banjo_gpu_boost = false
+banjo_system_core_xma = true
+switch_thread_cores = "XT@8371E860=0xF@3"
+switch_overlay_own_thread = true
+renut_wake_priority = 57
+kernel_handle_lookup_striped = true
+thread_alertable_slice_ms = 50
+xam_all_users_signed_in = true
+
+banjo_xma_frame_cache = true
+banjo_xma_frame_cache_mb = 256
+
+msaa_level = 1
+msaa_level_handheld = 1
+msaa_level_docked = 1
+banjo_renut_smaa = true
+banjo_renut_smaa_quality = 2
+banjo_renut_smaa_after_ps = "E0110A5ECABF00BD"
+banjo_renut_upscale_filter = 6
+renut_mako_sharpness = 0.6
+banjo_renut_composite_after_ps = ""
+banjo_renut_ui_follow_ps = ""
+
+input_menu_combo = "LSTICK+RSTICK"
+input_xbox_layout = true
+input_joycon_sideways = true
+input_rumble = true
+switch_software_keyboard = true
+input_lr_dpad_menus = false
+input_lr_zl_ab_lap = false
+input_achievements_zl_zr_right = true
+
+prototype_report_seconds = 0
+switch_perf_count_calls = false
+banjo_show_profiler = false
+banjo_show_fps = false
+switch_profile_stacks = false
+banjo_cpu_profiler = false
+log_level = "error"
+log_file_writer = false

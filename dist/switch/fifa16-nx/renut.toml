@@ -1,0 +1,67 @@
+# FIFA 16 NX v0.2.0 — Shipped Switch Config (Renut deko3d)
+# Place on SD card at: sdmc:/switch/fifa16-nx/renut.toml (next to fifa16-nx.nro)
+# Game files: sdmc:/switch/fifa16-nx/game/  (extracted ISO)
+# Title Update 2: sdmc:/switch/fifa16-nx/update/  (extracted tu0000000a_00000000)
+
+# Renderer: Renut native deko3d
+banjo_renderer = "renut"
+gpu_allow_invalid_fetch_constants = true
+
+# FIFA 16 required settings (verified on base 4ed568fb)
+# - renut_direct = false: base default true stalls FIFA 16's multi-threaded loader on the Messi screen.
+# - banjo_late_input = false: FIFA 16 polls controllers on a non-swapping thread.
+# - f3_resolve_lock_readback = true: reads back CPU light-sample resolves (fixes dark pitch & stadium lighting).
+renut_direct = false
+banjo_late_input = false
+f3_resolve_lock_readback = true
+nier_resolve_level_readback = false
+banjo_renut_point_minmax_radius = false
+sasrt_gpu_target_wait_tracked = false
+
+# Console clocks & 4-core scheduling (stops Horizon APM from fighting Orizon OC / sys-clk)
+banjo_gpu_boost = false
+banjo_system_core_xma = true
+switch_thread_cores = "XT@8371E860=0xF@3"
+switch_overlay_own_thread = true
+renut_wake_priority = 57
+kernel_handle_lookup_striped = true
+thread_alertable_slice_ms = 50
+xam_all_users_signed_in = true
+
+# Audio: XMA frame cache (256 MB eliminates evictions in-match)
+banjo_xma_frame_cache = true
+banjo_xma_frame_cache_mb = 256
+
+# Display & anti-aliasing (SMAA High on final tone-map composite PS before HUD + MAKO sharpening; override Katamari built-in MSAA=4)
+msaa_level = 1
+msaa_level_handheld = 1
+msaa_level_docked = 1
+banjo_renut_smaa = true
+banjo_renut_smaa_quality = 2
+banjo_renut_smaa_after_ps = "E0110A5ECABF00BD"
+banjo_renut_upscale_filter = 6
+renut_mako_sharpness = 0.6
+banjo_renut_composite_after_ps = ""
+banjo_renut_ui_follow_ps = ""
+
+# Controls (Xbox 360 positional face buttons; L3+R3 opens in-game menu; L+R+ZR opens controller applet)
+input_menu_combo = "LSTICK+RSTICK"
+input_xbox_layout = true
+input_joycon_sideways = true
+input_rumble = true
+switch_software_keyboard = true
+input_lr_dpad_menus = false
+input_lr_zl_ab_lap = false
+input_achievements_zl_zr_right = true
+
+# Shipped player diagnostics (off for best performance; copy renut_ab.toml over renut.toml + katamari.toml to profile)
+prototype_report_seconds = 0
+switch_perf_count_calls = false
+banjo_show_profiler = false
+banjo_show_fps = false
+switch_profile_stacks = false
+banjo_cpu_profiler = false
+banjo_ab_seconds = 0
+log_level = "warn"
+log_file_writer = true
+banjo_shader_misses = "sdmc:/switch/fifa16-nx/shader_misses"

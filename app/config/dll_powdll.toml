@@ -1,0 +1,48 @@
+# Fifa 16 nx v0.1 (454109EE) - powdllzf.xex.dll codegen config
+cr_as_local = true
+ctr_as_local = true
+xer_as_local = true
+reserved_as_local = true
+skip_msr = true
+dform_disp_split = true
+fctiwz_inline = true
+fcti_inline = true
+dcbt_prefetch = true
+rotate_word_shifts = true
+fp_compares_modeless = true
+fp_mode_lookahead = true
+fp_mode_lookahead_past_branch = true
+fp_copy_pairs = true
+fp_copy_forwarding = true
+div_inline = true
+fp_moves_modeless = true
+
+non_volatile_as_local = false
+elide_lr_stores = false
+non_argument_as_local = false
+
+file_path = "assets_tu2/dlc/dlc_powdll/dlc/powdll/powdllzf.xex.dll"
+out_directory_path = "generated_powdll"
+
+[functions]
+# Unresolved branch target reported by rexglue codegen Validate on powdllzf.xex.dll (TU2, 2026-12-28)
+"0x8972312C" = { }  # b from 0x8972317C
+
+# Pointer-reached gap functions (tools/dll_pointer_scan.py + renut4 runtime hit 0x897323D8)
+"0x89720A48" = { }  # dll_pointer_scan: pointer at 0x897005B8 (+1), gap of 24 bytes
+"0x8972FEC0" = { }  # dll_pointer_scan: pointer at 0x89709258, gap of 8 bytes
+"0x89731458" = { }  # dll_pointer_scan: pointer at 0x89706F84, gap of 24 bytes
+"0x897323B8" = { }  # dll_pointer_scan: pointer at 0x897095EC, gap of 40 bytes
+"0x897323D8" = { }  # renut4 runtime hit: 4-byte tail-call thunk after bctr at 0x897323D4
+"0x89732C30" = { }  # dll_pointer_scan: pointer at 0x89708BAC, gap of 40 bytes
+"0x89732D50" = { }  # dll_pointer_scan: pointer at 0x89709F10, gap of 48 bytes
+"0x89732F40" = { }  # dll_pointer_scan: pointer at 0x89707898 (+4), gap of 32 bytes
+"0x89735CF8" = { }  # dll_pointer_scan: pointer at 0x89709414, gap of 48 bytes
+"0x8973F188" = { }  # dll_pointer_scan: pointer at 0x897078E4, gap of 16 bytes
+"0x8973F1D8" = { }  # dll_pointer_scan: pointer at 0x897078DC, gap of 8 bytes
+"0x897621D8" = { }  # dll_pointer_scan: pointer at 0x89708884 (+26), gap of 24 bytes
+"0x89763358" = { }  # dll_pointer_scan: pointer at 0x89708D0C, gap of 8 bytes
+"0x897633B0" = { }  # dll_pointer_scan: pointer at 0x89708D04, gap of 8 bytes
+"0x897659E0" = { }  # dll_pointer_scan: pointer at 0x89708E60, gap of 8 bytes
+"0x89766670" = { }  # dll_pointer_scan: pointer at 0x89709244, gap of 8 bytes
+"0x89772670" = { }  # dll_pointer_scan: pointer at 0x89708E2C, gap of 24 bytes

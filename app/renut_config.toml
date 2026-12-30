@@ -1,0 +1,42 @@
+# Fifa 16 nx v0.1 (FIFA 16 USA, title 454109EE, TU2) - ReXGlue codegen configuration.
+# Keeps internal name "renut" so the base's CMake, post-codegen passes, and renderer glue work unchanged.
+
+includes = [
+  "config/renut_funcs.toml",
+  "config/renut_hooks.toml",
+  "overrides.toml",
+]
+
+# Audit-free optimised codegen keys (from renut_nx_ultimate_base / brazuca-nx)
+cr_as_local = true
+ctr_as_local = true
+xer_as_local = true
+reserved_as_local = true
+skip_msr = true
+dform_disp_split = true
+fctiwz_inline = true
+fcti_inline = true
+dcbt_prefetch = true
+rotate_word_shifts = true
+fp_compares_modeless = true
+fp_mode_lookahead = true
+fp_mode_lookahead_past_branch = true
+fp_copy_pairs = true
+fp_copy_forwarding = true
+div_inline = true
+fp_moves_modeless = true
+
+# Register-diet keys OFF for the first code generation (audit on FIFA 16's own code first)
+non_volatile_as_local = false
+elide_lr_stores = false
+non_argument_as_local = false
+
+# setjmp / longjmp (2026-12-29, verified in out/renut_image.bin: stfd f14,0(r3) at 0x8371BB2C, lfd f14,0(r7) at 0x8371BE1C)
+setjmp_address = 0x8371BB10
+longjmp_address = 0x8371BDE0
+
+project_name = "renut"
+file_path = "assets_tu2/default.xex"
+out_directory_path = "generated"
+
+[functions]

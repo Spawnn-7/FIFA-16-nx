@@ -1,0 +1,29 @@
+# Fifa 16 nx v0.1 (454109EE) - FootballCompEngzf.xex.dll codegen config
+cr_as_local = true
+ctr_as_local = true
+xer_as_local = true
+reserved_as_local = true
+skip_msr = true
+dform_disp_split = true
+fctiwz_inline = true
+fcti_inline = true
+dcbt_prefetch = true
+rotate_word_shifts = true
+fp_compares_modeless = true
+fp_mode_lookahead = true
+fp_mode_lookahead_past_branch = true
+fp_copy_pairs = true
+fp_copy_forwarding = true
+div_inline = true
+fp_moves_modeless = true
+
+non_volatile_as_local = false
+elide_lr_stores = false
+non_argument_as_local = false
+
+file_path = "assets_tu2/dlc/dlc_FootballCompEng/dlc/FootballCompEng/FootballCompEngzf.xex.dll"
+out_directory_path = "generated_footballcompeng"
+
+[functions]
+# Unresolved branch target reported by rexglue codegen Validate on FootballCompEngzf.xex.dll (TU2, 2026-12-28)
+"0x88065DBC" = { }  # b from 0x88065E0C

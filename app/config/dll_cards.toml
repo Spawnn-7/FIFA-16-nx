@@ -1,0 +1,97 @@
+# Fifa 16 nx v0.1 (454109EE) - CardsDLLzf.xex.dll codegen config
+cr_as_local = true
+ctr_as_local = true
+xer_as_local = true
+reserved_as_local = true
+skip_msr = true
+dform_disp_split = true
+fctiwz_inline = true
+fcti_inline = true
+dcbt_prefetch = true
+rotate_word_shifts = true
+fp_compares_modeless = true
+fp_mode_lookahead = true
+fp_mode_lookahead_past_branch = true
+fp_copy_pairs = true
+fp_copy_forwarding = true
+div_inline = true
+fp_moves_modeless = true
+
+non_volatile_as_local = false
+elide_lr_stores = false
+non_argument_as_local = false
+
+file_path = "assets_tu2/CardsDLLzf.xex.dll"
+out_directory_path = "generated_cards"
+
+[functions]
+# Unresolved branch targets reported by rexglue codegen Validate on CardsDLLzf.xex.dll (TU2, 2026-12-28)
+"0x89127DE8" = { }  # b from 0x890E2CD4
+"0x89127E18" = { }  # b from 0x890E2D1C
+
+# Pointer-reached gap functions (tools/dll_pointer_scan.py)
+"0x89057FA0" = { }  # dll_pointer_scan: pointer at 0x89001390, gap of 24 bytes
+"0x89058480" = { }  # dll_pointer_scan: pointer at 0x890013AC, gap of 24 bytes
+"0x890588A0" = { }  # dll_pointer_scan: pointer at 0x890013DC (+1), gap of 24 bytes
+"0x8905BF48" = { }  # dll_pointer_scan: pointer at 0x89001450, gap of 24 bytes
+"0x8905FF50" = { }  # dll_pointer_scan: pointer at 0x89001504, gap of 24 bytes
+"0x890604D8" = { }  # dll_pointer_scan: pointer at 0x89001524, gap of 24 bytes
+"0x89060658" = { }  # dll_pointer_scan: pointer at 0x89001530, gap of 24 bytes
+"0x89061B30" = { }  # dll_pointer_scan: pointer at 0x8900156C, gap of 24 bytes
+"0x890627A0" = { }  # dll_pointer_scan: pointer at 0x890015A4, gap of 24 bytes
+"0x8909B648" = { }  # dll_pointer_scan: pointer at 0x890073A8, gap of 8 bytes
+"0x890A0248" = { }  # dll_pointer_scan: built at 0x890A04E0 (+1), gap of 44 bytes
+"0x890A4DD8" = { }  # dll_pointer_scan: built at 0x890A6398 (+5), gap of 80 bytes
+"0x890A4E58" = { }  # dll_pointer_scan: built at 0x890A6508 (+1), gap of 64 bytes
+"0x890B3BD0" = { }  # dll_pointer_scan: built at 0x890B3F30 (+1), gap of 40 bytes
+"0x890B6E30" = { }  # dll_pointer_scan: built at 0x890B7040 (+1), gap of 88 bytes
+"0x890B6EA0" = { }  # dll_pointer_scan: built at 0x890B7208 (+3), gap of 40 bytes
+"0x890BA460" = { }  # dll_pointer_scan: pointer at 0x8900A7E4, gap of 8 bytes
+"0x890BAB70" = { }  # dll_pointer_scan: pointer at 0x8900A858, gap of 16 bytes
+"0x890BC820" = { }  # dll_pointer_scan: built at 0x890C09B0 (+1), gap of 104 bytes
+"0x890BC8B8" = { }  # dll_pointer_scan: built at 0x890C0BD8 (+1), gap of 856 bytes
+"0x890BCC30" = { }  # dll_pointer_scan: built at 0x890C1BA8 (+1), gap of 120 bytes
+"0x890DBFA8" = { }  # dll_pointer_scan: built at 0x890DC460 (+1), gap of 32 bytes
+"0x890DEE80" = { }  # dll_pointer_scan: built at 0x890DF0F0 (+1), gap of 24 bytes
+"0x890E6680" = { }  # dll_pointer_scan: built at 0x890E69F8 (+1), gap of 64 bytes
+"0x890E7DA0" = { }  # dll_pointer_scan: built at 0x890E8110 (+1), gap of 64 bytes
+"0x890E91F0" = { }  # dll_pointer_scan: built at 0x890E94A8 (+1), gap of 24 bytes
+"0x890EEDC0" = { }  # dll_pointer_scan: built at 0x890EF198 (+1), gap of 64 bytes
+"0x890FBBA0" = { }  # dll_pointer_scan: built at 0x890FC040 (+1), gap of 40 bytes
+"0x89116C68" = { }  # dll_pointer_scan: built at 0x89117110 (+1), gap of 64 bytes
+"0x89118840" = { }  # dll_pointer_scan: built at 0x89118B38 (+1), gap of 24 bytes
+"0x89119358" = { }  # dll_pointer_scan: built at 0x89119620 (+1), gap of 24 bytes
+"0x8911FF68" = { }  # dll_pointer_scan: built at 0x89120258 (+1), gap of 24 bytes
+"0x89121140" = { }  # dll_pointer_scan: built at 0x89121738 (+1), gap of 72 bytes
+"0x8912E5A0" = { }  # dll_pointer_scan: pointer at 0x8901C050, gap of 24 bytes
+"0x8912E6B0" = { }  # dll_pointer_scan: pointer at 0x8901C098, gap of 24 bytes
+"0x8912E830" = { }  # dll_pointer_scan: pointer at 0x8901C128, gap of 88 bytes
+"0x89130E00" = { }  # dll_pointer_scan: built at 0x89133B24 (+1), gap of 56 bytes
+"0x89130E48" = { }  # dll_pointer_scan: built at 0x89133C8C (+1), gap of 128 bytes
+"0x89156838" = { }  # dll_pointer_scan: built at 0x89157620 (+1), gap of 280 bytes
+"0x891569A0" = { }  # dll_pointer_scan: built at 0x89157B90 (+1), gap of 184 bytes
+"0x89174AE0" = { }  # dll_pointer_scan: built at 0x89174DAC (+1), gap of 72 bytes
+"0x8917AF08" = { }  # dll_pointer_scan: built at 0x8917B390 (+2), gap of 64 bytes
+"0x89185220" = { }  # dll_pointer_scan: built at 0x891856CC (+1), gap of 88 bytes
+"0x8918F8A0" = { }  # dll_pointer_scan: pointer at 0x89029AB4, gap of 8 bytes
+"0x891923D0" = { }  # dll_pointer_scan: built at 0x89192DBC (+1), gap of 432 bytes
+"0x891A6BA8" = { }  # dll_pointer_scan: built at 0x891A7214 (+1), gap of 56 bytes
+"0x891AB090" = { }  # dll_pointer_scan: built at 0x891AB18C (+2), gap of 16 bytes
+"0x891B70E0" = { }  # dll_pointer_scan: built at 0x891B7C6C (+1), gap of 48 bytes
+"0x891B7180" = { }  # dll_pointer_scan: built at 0x891B7DBC (+1), gap of 24 bytes
+"0x891BCFB0" = { }  # dll_pointer_scan: built at 0x891BD62C (+1), gap of 16 bytes
+"0x891D19C0" = { }  # dll_pointer_scan: built at 0x891D1B10 (+1), gap of 64 bytes
+"0x891D2DC0" = { }  # dll_pointer_scan: built at 0x891D2EBC (+1), gap of 16 bytes
+"0x891D5DE8" = { }  # dll_pointer_scan: built at 0x891D5EE4 (+1), gap of 16 bytes
+"0x891D6E08" = { }  # dll_pointer_scan: built at 0x891D72C4 (+5), gap of 64 bytes
+"0x891DD3D0" = { }  # dll_pointer_scan: built at 0x891DD650 (+1), gap of 56 bytes
+"0x891DE7C0" = { }  # dll_pointer_scan: built at 0x891DE8F0 (+1), gap of 72 bytes
+"0x891DFE58" = { }  # dll_pointer_scan: built at 0x891E07E0 (+1), gap of 72 bytes
+"0x891EA258" = { }  # dll_pointer_scan: built at 0x891EA54C (+1), gap of 56 bytes
+"0x891F21F8" = { }  # dll_pointer_scan: pointer at 0x8903384C, gap of 16 bytes
+"0x891F6088" = { }  # dll_pointer_scan: built at 0x891F6164 (+1), gap of 64 bytes
+"0x891FE6D0" = { }  # dll_pointer_scan: built at 0x891FE7F0 (+1), gap of 64 bytes
+"0x89213708" = { }  # dll_pointer_scan: pointer at 0x89037C58, gap of 8 bytes
+"0x89213DC8" = { }  # dll_pointer_scan: pointer at 0x8903814C, gap of 8 bytes
+"0x892149B0" = { }  # dll_pointer_scan: pointer at 0x89038730, gap of 8 bytes
+"0x89214F08" = { }  # dll_pointer_scan: pointer at 0x890389E8, gap of 8 bytes
